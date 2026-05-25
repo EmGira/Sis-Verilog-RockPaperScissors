@@ -1,0 +1,26 @@
+.model FSMD
+.inputs  primo1 primo0 secondo1 secondo0 inizio
+.outputs manche1 manche0 partita1 partita0
+
+
+.subckt fsmSTG partita1=outPartita1 partita0=outPartita0 inizio=inizio Oinizio=outInizio
+
+
+.subckt datapath i=outInizio pr1=primo1 pr0=primo0 se1=secondo1 se0=secondo0 m1=Manche1 m0=Manche0 p1=outPartita1 p0=outPartita0
+
+.names outPartita1 partita1
+1 1
+.names outPartita0 partita0
+1 1
+
+.names Manche1 manche1
+1 1
+.names Manche0 manche0
+1 1
+
+.search datapath.blif
+.search fsmSTG.blif
+
+
+
+.end

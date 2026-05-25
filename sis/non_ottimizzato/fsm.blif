@@ -1,0 +1,25 @@
+.model fsm
+.inputs partita1 partita0 inizio
+.outputs Oinizio
+
+.start_kiss
+.i 3
+.o 1
+.s 2
+.r START 
+.p 3
+
+--- START MANCHE 1 
+000 MANCHE MANCHE 0
+--1 MANCHE MANCHE 1
+010 MANCHE START 0
+100 MANCHE START 0
+110 MANCHE START 0
+.end_kiss
+
+.code START 1
+.code MANCHE 0
+
+.end
+
+

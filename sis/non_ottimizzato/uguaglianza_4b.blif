@@ -1,0 +1,15 @@
+.model uguaglianza_4b
+.inputs a3 a2 a1 a0 b3 b2 b1 b0
+.outputs o
+
+.subckt uguaglianza_1b A=a3 B=b3 X=o3
+.subckt uguaglianza_1b A=a2 B=b2 X=o2
+.subckt uguaglianza_1b A=a1 B=b1 X=o1
+.subckt uguaglianza_1b A=a0 B=b0 X=o0
+.names o3 o2 o1 o0 o
+
+1111 1
+
+.search uguaglianza_1b.blif
+.end
+

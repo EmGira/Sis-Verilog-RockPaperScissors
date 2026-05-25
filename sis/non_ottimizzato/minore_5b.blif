@@ -1,0 +1,29 @@
+.model  minore_5b
+.inputs a4 a3 a2 a1 a0 b4 b3 b2 b1 b0  #confronto tra reg ROUND e valore 1 rappresentati da 5 bit
+.outputs o1                            #esce valore verità;
+
+.names a4 a3 a2 a1 a0 b4 b3 b2 b1 b0 o1
+0----1---- 1
+00---01--- 1
+000--001-- 1
+0000-0001- 1
+0000000001 1
+
+10---11--- 1
+100--101-- 1
+1000-1001- 1
+1000010001 1
+
+010--011-- 1
+0100-0101- 1
+0100001001 1
+
+0010-0011- 1
+0010000101 1 
+
+0001000011 1
+
+0000000001 1
+.end
+
+

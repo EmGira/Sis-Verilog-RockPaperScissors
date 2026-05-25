@@ -1,0 +1,16 @@
+.model mux_2i_2b
+.inputs sel a1 a0 b1 b0 
+.outputs out1 out0
+
+.names sel a1 b1 out1
+01- 1
+1-1 1
+
+.names sel a0 b0 out0
+01- 1
+1-1 1
+
+.end
+
+
+

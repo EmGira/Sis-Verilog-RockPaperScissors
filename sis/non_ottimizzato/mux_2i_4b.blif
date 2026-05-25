@@ -1,0 +1,21 @@
+.model mux_2i_4b
+.inputs sel a3 a2 a1 a0 b3 b2 b1 b0
+.outputs out3 out2 out1 out0
+
+.names sel a3 b3 out3
+01- 1
+1-1 1
+
+.names sel a2 b2 out2
+01- 1
+1-1 1
+
+.names sel a1 b1 out1
+01- 1
+1-1 1
+
+.names sel a0 b0 out0
+01- 1
+1-1 1
+
+.end

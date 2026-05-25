@@ -1,0 +1,307 @@
+.model datapath
+
+.inputs pr1 pr0 se1 se0 i 
+.outputs m1 m0 p1 p0
+
+#.outputs m1 m0 outMdiversoV outM3PSZZ3 outM3PSZZ2 outM3PSZZ1 outM3PSZZ0 outRMAX4 outRMAX3 outRMAX2 outRMAX1 outRMAX0 outRoundUno regRound4 regRound3 regRound2 regRound1 regRound0  outRegV1 outRegV0 outRegM1 outRegM0 regVittPUno4 regVittPUno3 regVittPUno2 regVittPUno1 regVittPUno0 regVittPDue4 regVittPDue3 regVittPDue2 regVittPDue1 regVittPDue0
+
+.names zero
+
+.names uno
+1
+
+
+#1
+#NAME = DEMUX_INIZIO (Sel= inizio, Input = primosecondo, Output = o[n] -> quando inizio = 0  oppure out[n] -> quando inizio = 1
+.subckt mux_2i_4b sel=i a3=pr1 a2=pr0 a1=se1 a0=se0 b3=zero b2=zero b1=zero b0=zero out3=outIZ3 out2=outIZ2 out1=outIZ1 out0=outIZ0
+
+#3
+#NAME = SOMMATORE_PRIMOSECONDO_0100
+.subckt sommatore_5b a4=zero a3=zero a2=uno a1=zero a0=zero b4=zero b3=pr1 b2=pr0 b1=se1 b0=se0 cin=zero s4=outSrmax4 s3=outSrmax3 s2=outSrmax2 s1=outSrmax1 s0=outSrmax0 cout=cout
+
+#4
+#NAME = MUX_RMAX
+.subckt mux_2i_5b sel=i a4=outRMAX4 a3=outRMAX3 a2=outRMAX2 a1=outRMAX1 a0=outRMAX0 b4=outSrmax4 b3=outSrmax3 b2=outSrmax2 b1=outSrmax1 b0=outSrmax0 out4=outMuxRmax4 out3=outMuxRmax3 out2=outMuxRmax2 out1=outMuxRmax1 out0=outMuxRmax0
+
+#5
+#NAME = REGISTRO_RMAX
+.subckt reg_5b i4=outMuxRmax4 i3=outMuxRmax3 i2=outMuxRmax2 i1=outMuxRmax1 i0=outMuxRmax0 o4=outRMAX4 o3=outRMAX3 o2=outRMAX2 o1=outRMAX1 o0=outRMAX0
+
+#6
+#NAME = MUX_AZZERO_ROUND
+.subckt mux_2i_5b sel=i a4=outRegRound4 a3=outRegRound3 a2=outRegRound2 a1=outRegRound1 a0=outRegRound0 b4=zero b3=zero b2=zero b1=zero b0=zero out4=oMuxARound4 out3=oMuxARound3 out2=oMuxARound2 out1=oMuxARound1 out0=oMuxARound0
+
+#7
+#NAME = AZZERO_ROUND
+.subckt reg_5b i4=oMuxARound4 i3=oMuxARound3 i2=oMuxARound2 i1=oMuxARound1 i0=oMuxARound0 o4=oRegRound4 o3=oRegRound3 o2=oRegRound2 o1=oRegRound1 o0=oRegRound0
+
+#8
+#NAME = AZZERO_VITTORIEP1
+.subckt mux_2i_5b sel=i a4=outVittoriePU4 a3=outVittoriePU3 a2=outVittoriePU2 a1=outVittoriePU1 a0=outVittoriePU0 b4=zero b3=zero b2=zero b1=zero b0=zero out4=oMuxAVPU4 out3=oMuxAVPU3 out2=oMuxAVPU2 out1=oMuxAVPU1 out0=oMuxAVPU0
+
+#9
+#NAME = MUX_AZZERO_VITTORIEP1
+.subckt reg_5b i4=oMuxAVPU4 i3=oMuxAVPU3 i2=oMuxAVPU2 i1=oMuxAVPU1 i0=oMuxAVPU0 o4=oRegVPU4 o3=oRegVPU3 o2=oRegVPU2 o1=oRegVPU1 o0=oRegVPU0
+
+#10
+#NAME = AZZERO_VITTORIEP2
+.subckt mux_2i_5b sel=i a4=outVittoriePD4 a3=outVittoriePD3 a2=outVittoriePD2 a1=outVittoriePD1 a0=outVittoriePD0 b4=zero b3=zero b2=zero b1=zero b0=zero out4=oMuxAVPD4 out3=oMuxAVPD3 out2=oMuxAVPD2 out1=oMuxAVPD1 out0=oMuxAVPD0
+
+#11
+#NAME = MUX_AZZERO_VITTORIEP2
+.subckt reg_5b i4=oMuxAVPD4 i3=oMuxAVPD3 i2=oMuxAVPD2 i1=oMuxAVPD1 i0=oMuxAVPD0 o4=oRegVPD4 o3=oRegVPD3 o2=oRegVPD2 o1=oRegVPD1 o0=oRegVPD0
+
+
+
+
+#12
+#NAME = CONFONTA_R_MINORE_1
+.subckt minore_5b a4=outRegRound4 a3=outRegRound3 a2=outRegRound2 a1=outRegRound1 a0=outRegRound0 b4=zero b3=zero b2=zero b1=zero b0=uno o1=outRoundUno
+
+
+#13
+#NAME = DEMUX_CONFRONTO_ROUND (Sel = OUT(CONFONTA_R_MINORE_1), Input = OUT(DEMUX_INIZIO), Output = o[n] -> quando CONFONTA_R_MINORE_1 = 0  oppure out[n] -> quando CONFONTA_R_MINORE_1 = 1)
+.subckt demux2_4b sel1=outRoundUno a3=outIZ3 a2=outIZ2 a1=outIZ1 a0=outIZ0 o3=outCRZ3 o2=outCRZ2 o1=outCRZ1 o0=outCRZ0 out3=outCRU3 out2=outCRU2 out1=outCRU1 out0=outCRU0
+
+#14
+#NAME = MUX_OTTENGO_BVINCITORE_RPRECEDENTE (Sel = REGISTRO_VINCITORE, Input = 00 - primo - secondo - 00, Output = outMbitV)
+.subckt mux_4i_2b sel1=outRegV1 sel2=outRegV0 a1=zero a0=zero b1=pr1 b0=pr0 c1=se1 c0=se0 d1=zero d0=zero out1=outMbitV1 out0=outMbitV0
+ 
+#15
+#NAME = UGUAGLIANZA_BVINCTITORE_00 (Input = MUX_OTTENGO_BVINCITORE_RPRECEDENTE - 00, Output = outUBV)
+.subckt uguaglianza_2b a1=outMbitV1 a0=outMbitV0 b1=zero b0=zero o=outUBV
+
+#16
+#NAME = UGUAGLIANZA_BMOSSA_00 (Input = REGISTRO_MOSSA - 00, Output= outUBM)
+.subckt uguaglianza_2b a1=outRegM1 a0=outRegM0 b1=zero b0=zero o=outUBM
+
+#17
+#NAME = DISUGUAGLIANZA_BMOSSA_BVINCITORE (Input = REGISTRO_MOSSA - MUX_OTTENGO_BVINCITORE_RPRECEDENTE)
+.subckt diverso a1=outRegM1 a0=outRegM0 b1=outMbitV1 b0=outMbitV0 o=outMdiversoV
+
+#18
+#NAME = AND_UGUAGLIANZA_BMOSSA_BVINCITORE (Input = UGUAGLIANZA_BMOSSA_00 - UGUAGLIANZA_BVINCTITORE_00, Ouput = outAND)
+.subckt and a=outUBM b=outUBV o=outAND
+
+#19
+#NAME = MUX_PRIMOSECONDO_0000 (Sel = AND_UGUAGLIANZA_BMOSSA_BVINCITORE, Input = DEMUX_CONFRONTO_ROUND - 0000, Ouput = outMPSZZ[n])
+.subckt mux_2i_4b sel=outAND a3=zero a2=zero a1=zero a0=zero b3=outCRZ3 b2=outCRZ2 b1=outCRZ1 b0=outCRZ0 out3=outMPSZZ3 out2=outMPSZZ2 out1=outMPSZZ1 out0=outMPSZZ0
+
+#20
+#NAME = MUX_PRIMOSECONDO_OUTMPSZZ (Sel = DISUGUAGLIANZA_BMOSSA_BVINCITORE, Input = DEMUX_CONFRONTO_ROUND - MUX_PRIMOSECONDO_0000, Output = outM2PSZZ[n])
+.subckt mux_2i_4b sel=outMdiversoV a3=outMPSZZ3 a2=outMPSZZ2 a1=outMPSZZ1 a0=outMPSZZ0 b3=outCRZ3 b2=outCRZ2 b1=outCRZ1 b0=outCRZ0 out3=outM2PSZZ3 out2=outM2PSZZ2 out1=outM2PSZZ1 out0=outM2PSZZ0
+    
+#21
+#NAME = MUX_PRIMOSECONDO_OUTM2PSZZ (Sel=    Input = DEMUX_CONFRONTO_ROUND - 0000, Output= outM3PSZZ[n])
+.subckt mux_2i_4b sel=outRoundUno a3=outM2PSZZ3 a2=outM2PSZZ2 a1=outM2PSZZ1 a0=outM2PSZZ0 b3=outCRU3 b2=outCRU2 b1=outCRU1 b0=outCRU0 out3=outM3PSZZ3 out2=outM3PSZZ2 out1=outM3PSZZ1 out0=outM3PSZZ0
+
+#22
+#NAME= MUX_DECRETA_VINCITORE_MANCHE (Sel = DEMUX_CONFRONTO_ROUND)
+.subckt mux_16i_2b sel3=outM3PSZZ3 sel2=outM3PSZZ2 sel1=outM3PSZZ1 sel0=outM3PSZZ0 ma1=zero ma0=zero mb1=zero mb0=zero mc1=zero mc0=zero md1=zero md0=zero me1=zero me0=zero mf1=uno mf0=uno mg1=uno mg0=zero mh1=zero mh0=uno mi1=zero mi0=zero ml1=zero ml0=uno mm1=uno mm0=uno mn1=uno mn0=zero mp1=zero mp0=zero mq1=uno mq0=zero mr1=zero mr0=uno mt1=uno mt0=uno out1=m1 out0=m0
+
+
+#23
+#NAME = MUX_ASSEGNA_VALORI_VINCITORE (Sel = DECRETA_VINCITORE_MANCHE, Input = 00 - 01 - 10 - 00, Output = outMMemV1[n])
+.subckt mux_4i_2b sel1=m1 sel2=m0 a1=zero a0=zero b1=zero b0=uno c1=uno c0=zero d1=zero d0=zero out1=outMMemV1 out0=outMMemV0
+
+#24
+#NAME = REGISTRO_VINCITORE (Input = MUX_ASSEGNA_VALORI_VINCITORE, Output = outRegV)
+.subckt reg_2b i1=outMMemV1 i0=outMMemV0 o1=outRegV1 o0=outRegV0
+
+#25
+#NAME = MUX_ASSEGNA_VALORI_MOSSA (Sel = DECRETA_VINCITORE_MANCHE, Input = 00 - pr - se - 00, Output = outMMemM1[n])
+.subckt mux_4i_2b sel1=m1 sel2=m0 a1=zero a0=zero b1=pr1 b0=pr0 c1=se1 c0=se0 d1=zero d0=zero out1=outMMemM1 out0=outMMemM0
+
+#26
+#NAME = REGISTRO_MOSSA (Input = MUX_ASSEGNA_VALORI_MOSSA, Output = outRegM)
+.subckt reg_2b i1=outMMemM1 i0=outMMemM0 o1=outRegM1 o0=outRegM0
+
+#27
+#NAME = UGUAGLIANZA_VM_00 (Input = 00 - DECRETA_VINCITORE_MANCHE, Output = outUBVM)
+.subckt uguaglianza_2b a1=m1 a0=m0 b1=zero b0=zero o=outUBVM
+
+#28
+#NAME = DEMUX_CALCOLAVINCITORE_OUT (Sel = UGUAGLIANZA_VM_00, Input= MUX_DECRETA_VINCITORE_MANCHE, Output= outMUXVM1 - outMUXVM1 - p1 - p0)
+#.subckt demux2_2b sel=outUBVM a1=m1 a0=m0 o1=outMUXVM1 o0=outMUXVM0 out1=outDemuxMancheUZ1 out0=outDemuxMancheUZ0
+.subckt mux_2i_2b sel=outUBVM a1=m1 a0=m0 b1=zero b0=zero out1=outMUXVM1 out0=outMUXVM0
+
+#29
+#NAME = DEMUX_AGGIUNGE_1 (Sel = DEMUX_CALCOLAVINCITORE_OUT, Input = 00001, Output = outDU[n])
+.subckt demux4_5b sel1=outMUXVM1 sel0=outMUXVM0 a4=zero a3=zero a2=zero a1=zero a0=uno x4=outDAddUZZ4 x3=outDAddUZZ3 x2=outDAddUZZ2 x1=outDAddUZZ1 x0=outDAddUZZ0 y4=outDAddZU4 y3=outDAddZU3 y2=outDAddZU2 y1=outDAddZU1 y0=outDAddZU0 z4=outDAddUZ4 z3=outDAddUZ3 z2=outDAddUZ2 z1=outDAddUZ1 z0=outDAddUZ0 w4=outDAddUU4 w3=outDAddUU3 w2=outDAddUU2 w1=outDAddUU1 w0=outDAddUU0
+
+#30
+#---=== DA CONTROLLARE (CIN / COUT)===--- 
+#NAME = INCREMENTO_VITTORIEP2 (Input outDU[n] - REGISTRO_VITTORIEP2)
+.subckt sommatore_5b a4=outDAddUZ4 a3=outDAddUZ3 a2=outDAddUZ2 a1=outDAddUZ1 a0=outDAddUZ0 b4=oMuxAVPD4 b3=oMuxAVPD3 b2=oMuxAVPD2 b1=oMuxAVPD1 b0=oMuxAVPD0 cin=zero s4=sRegVPD4 s3=sRegVPD3 s2=sRegVPD2 s1=sRegVPD1 s0=sRegVPD0 cout=cout2
+
+#31
+#DA CONTROLLARE
+#NAME = AGGIORNO_REGISTRO_VITTORIEP2 
+.subckt reg_5b i4=sRegVPD4 i3=sRegVPD3 i2=sRegVPD2 i1=sRegVPD1 i0=sRegVPD0 o4=outVittoriePD4 o3=outVittoriePD3 o2=outVittoriePD2 o1=outVittoriePD1 o0=outVittoriePD0
+
+#32
+#---=== DA CONTROLLARE (CIN / COUT)===--- 
+#NAME = INCREMENTO_VITTORIEP1 (Input outDU[n] - REGISTRO_VITTORIEP1)
+.subckt sommatore_5b a4=outDAddZU4 a3=outDAddZU3 a2=outDAddZU2 a1=outDAddZU1 a0=outDAddZU0 b4=oMuxAVPU4 b3=oMuxAVPU3 b2=oMuxAVPU2 b1=oMuxAVPU1 b0=oMuxAVPU0 cin=zero s4=oSRegVPU4 s3=oSRegVPU3 s2=oSRegVPU2 s1=oSRegVPU1 s0=oSRegVPU0 cout=cout3
+
+
+#33
+#---=== DA CONTROLLARE ===--- 
+#NAME = AGGIORNO_REGISTRO_VITTORIEP1 
+.subckt reg_5b i4=oSRegVPU4 i3=oSRegVPU3 i2=oSRegVPU2 i1=oSRegVPU1 i0=oSRegVPU0 o4=outVittoriePU4 o3=outVittoriePU3 o2=outVittoriePU2 o1=outVittoriePU1 o0=outVittoriePU0
+
+#34
+#---=== DA CONTROLLARE===--- 
+#NAME = MUX_INCREMENTA_ROUND 
+.subckt mux_4i_5b sel1=outMUXVM1 sel0=outMUXVM0 a4=zero a3=zero a2=zero a1=zero a0=zero b4=zero b3=zero b2=zero b1=zero b0=uno c4=zero c3=zero c2=zero c1=zero c0=uno d4=zero d3=zero d2=zero d1=zero d0=uno out4=outMuxRoundAdd4 out3=outMuxRoundAdd3 out2=outMuxRoundAdd2 out1=outMuxRoundAdd1 out0=outMuxRoundAdd0
+
+
+#35
+#---=== DA CONTROLLARE (CIN / COUT)===--- 
+#NAME = INCREMENTO_ROUND_01 (Input outDU[n] - REGISTRO_ROUND)
+.subckt sommatore_5b a4=outMuxRoundAdd4 a3=outMuxRoundAdd3 a2=outMuxRoundAdd2 a1=outMuxRoundAdd1 a0=outMuxRoundAdd0 b4=oMuxARound4 b3=oMuxARound3 b2=oMuxARound2 b1=oMuxARound1 b0=oMuxARound0 cin=zero s4=sRegRound4 s3=sRegRound3 s2=sRegRound2 s1=sRegRound1 s0=sRegRound0 cout=cout4
+
+#36
+#---=== DA CONTROLLARE===--- 
+#NAME = AGGIORNO_REGISTRO_ROUND 
+.subckt reg_5b i4=sRegRound4 i3=sRegRound3 i2=sRegRound2 i1=sRegRound1 i0=sRegRound0 o4=outRegRound4 o3=outRegRound3 o2=outRegRound2 o1=outRegRound1 o0=outRegRound0
+
+
+#37
+#NAME = UGUAGLIANZA_ROUND_RMAX
+.subckt uguaglianza_5b a4=sRegRound4 a3=sRegRound3 a2=sRegRound2 a1=sRegRound1 a0=sRegRound0 b4=outRMAX4 b3=outRMAX3 b2=outRMAX2 b1=outRMAX1 b0=outRMAX0 o=outURoundRmax
+
+#38
+#NAME = DEMUX_UGUAGLIANZA_ROUND_RMAX_VITTORIEP1 (Sel=UGUAGLIANZA_ROUND_RMAX, Input = vittorieP1, Output = o[n] -> quando uguaglianza = 0  oppure out[n] -> quando uguaglianza = 1
+
+#CAMBIO DA regVittPuno a oSRegVPU4
+#.subckt demux2_5b sel=outURoundRmax a4=regVittPUno4 a3=regVittPUno3 a2=regVittPUno2 a1=regVittPUno1 a0=regVittPUno0 o4=outMRDRMAX4 o3=outMRDRMAX3 o2=outMRDRMAX2 o1=outMRDRMAX1 o0=outMRDRMAX0 out4=outMRURMAX4 out3=outMRURMAX3 out2=outMRURMAX2 out1=outMRURMAX1 out0=outMRURMAX0
+.subckt demux2_5b sel=outURoundRmax a4=oSRegVPU4 a3=oSRegVPU3 a2=oSRegVPU2 a1=oSRegVPU1 a0=oSRegVPU0 o4=outMRDRMAX4 o3=outMRDRMAX3 o2=outMRDRMAX2 o1=outMRDRMAX1 o0=outMRDRMAX0 out4=outMRURMAX4 out3=outMRURMAX3 out2=outMRURMAX2 out1=outMRURMAX1 out0=outMRURMAX0
+
+#39
+#NAME = VITTORIEP1_MAGGIORE_VITTORIEP2
+#CAMBIO DA regVittPDue a outRegVittPDue4
+#.subckt maggiore_5b a4=outMRURMAX4 a3=outMRURMAX3 a2=outMRURMAX2 a1=outMRURMAX1 a0=outMRURMAX0 b4=regVittPDue4 b3=regVittPDue3 b2=regVittPDue2 b1=regVittPDue1 b0=regVittPDue0 o=outVp1MgVp2
+.subckt maggiore_5b a4=outMRURMAX4 a3=outMRURMAX3 a2=outMRURMAX2 a1=outMRURMAX1 a0=outMRURMAX0 b4=sRegVPD4 b3=sRegVPD3 b2=sRegVPD2 b1=sRegVPD1 b0=sRegVPD0 o=outVp1MgVp2
+
+#40
+#NAME = VITTORIEP1_MINORE_VITTORIEP2
+#CAMBIO DA regVittPDue a sRegVPD4
+#.subckt minore_5b a4=outMRURMAX4 a3=outMRURMAX3 a2=outMRURMAX2 a1=outMRURMAX1 a0=outMRURMAX0 b4=regVittPDue4 b3=regVittPDue3 b2=regVittPDue2 b1=regVittPDue1 b0=regVittPDue0 o1=outVp1MiVp2
+.subckt minore_5b a4=outMRURMAX4 a3=outMRURMAX3 a2=outMRURMAX2 a1=outMRURMAX1 a0=outMRURMAX0 b4=sRegVPD4 b3=sRegVPD3 b2=sRegVPD2 b1=sRegVPD1 b0=sRegVPD0 o1=outVp1MiVp2
+
+#41
+#NAME = VP1MgVP2MgVp1MiVp2
+.subckt maggiore_1b a=outVp1MgVp2 b=outVp1MiVp2 o=outMgVp1
+
+#42
+#NAME = MUX_VP1_MAGGIORE
+.subckt mux_2i_2b sel=outMgVp1 a1=uno a0=zero b1=zero b0=uno out1=outMuxVp1Mg1 out0=outMuxVp1Mg0
+
+#43
+#NAME = VITTORIEP1_UGUALE_VITTORIEP2
+#CAMBIO DA regVittPDue a sRegVPD4
+#CAMBIO DA regVittPUno a oSRegVPU
+#.subckt uguaglianza_5b a4=regVittPUno4 a3=regVittPUno3 a2=regVittPUno2 a1=regVittPUno1 a0=regVittPUno0 b4=regVittPDue4 b3=regVittPDue3 b2=regVittPDue2 b1=regVittPDue1 b0=regVittPDue0 o=outVp1UVp2
+.subckt uguaglianza_5b a4=oSRegVPU4 a3=oSRegVPU3 a2=oSRegVPU2 a1=oSRegVPU1 a0=oSRegVPU0 b4=sRegVPD4 b3=sRegVPD3 b2=sRegVPD2 b1=sRegVPD1 b0=sRegVPD0 o=outVp1UVp2
+
+#44
+#NAME = MUX_OUTP_VITTORIEP1_UGUALE_VITTORIEP2
+.subckt mux_2i_2b sel=outVp1UVp2 a1=outMuxVp1Mg1 a0=outMuxVp1Mg0 b1=uno b0=uno out1=outVRmaxURound1 out0=outVRmaxURound0
+
+#45
+#---=== DA CONTROLLARE ==--- 
+#NAME = VITTORIAP2_PIU_00010
+
+#CAMBIO DA regVittPDue a outRegVittPDue4
+#.subckt sommatore_5b a4=regVittPDue4 a3=regVittPDue3 a2=regVittPDue2 a1=regVittPDue1 a0=regVittPDue0 b4=zero b3=zero b2=zero b1=uno b0=zero cin=zero s4=outSVpDD4 s3=outSVpDD3 s2=outSVpDD2 s1=outSVpDD1 s0=outSVpDD0 cout=cout7
+.subckt sommatore_5b a4=sRegVPD4 a3=sRegVPD3 a2=sRegVPD2 a1=sRegVPD1 a0=sRegVPD0 b4=zero b3=zero b2=zero b1=uno b0=zero cin=zero s4=outSVpDD4 s3=outSVpDD3 s2=outSVpDD2 s1=outSVpDD1 s0=outSVpDD0 cout=cout7
+
+
+#46
+#---=== DA CONTROLLARE ==--- 
+#NAME = VITTORIAP1_PIU_00010
+.subckt sommatore_5b a4=outMRDRMAX4 a3=outMRDRMAX3 a2=outMRDRMAX2 a1=outMRDRMAX1 a0=outMRDRMAX0 b4=zero b3=zero b2=zero b1=uno b0=zero cin=zero s4=outSVpUD4 s3=outSVpUD3 s2=outSVpUD2 s1=outSVpUD1 s0=outSVpUD0 cout=cout8
+
+#47
+#NAME = VITTORIEP1_MAGGIOREUGUALE_VITTORIEP2
+.subckt maggiore_uguale_5b a4=outMRDRMAX4 a3=outMRDRMAX3 a2=outMRDRMAX2 a1=outMRDRMAX1 a0=outMRDRMAX0 b4=outSVpDD4 b3=outSVpDD3 b2=outSVpDD2 b1=outSVpDD1 b0=outSVpDD0 o=outVp1MgUVp2
+
+#48
+#NAME = VITTORIEP2_MAGGIOREUGUALE_VITTORIEP1_PIU_00010
+#CAMBIO DA regVittPDue a sRegVPD4
+#.subckt maggiore_uguale_5b a4=regVittPDue4 a3=regVittPDue3 a2=regVittPDue2 a1=regVittPDue1 a0=regVittPDue0 b4=outSVpUD4 b3=outSVpUD3 b2=outSVpUD2 b1=outSVpUD1 b0=outSVpUD0 o=outVp2MgUVp1
+.subckt maggiore_uguale_5b a4=sRegVPD4 a3=sRegVPD3 a2=sRegVPD2 a1=sRegVPD1 a0=sRegVPD0 b4=outSVpUD4 b3=outSVpUD3 b2=outSVpUD2 b1=outSVpUD1 b0=outSVpUD0 o=outVp2MgUVp1
+
+#49
+#NAME = MUX_VITTORIEP2_VITTORIEP1
+.subckt mux_2i_2b sel=outVp2MgUVp1 a1=zero a0=zero b1=uno b0=zero out1=outMuxVp2Mg1 out0=outMuxVp2Mg0
+
+#50
+#NAME = MUX_VITTORIEP1_VITTORIEP2
+.subckt mux_2i_2b sel=outVp1MgUVp2 a1=outMuxVp2Mg1 a0=outMuxVp2Mg0 b1=zero b0=uno out1=outMVp1 out0=outMVp0
+
+#51
+#NAME = MUX_FINALE_OUT
+.subckt mux_4i_2b sel1=outMVp1 sel2=outMVp0 a1=zero a0=zero b1=zero b0=uno c1=uno c0=zero d1=uno d0=uno out1=outMuxFinale1 out0=outMuxFinale0
+
+#52
+#NAME = ROUND_MAGGIOREUGUALE_00100
+.subckt maggiore_uguale_5b a4=sRegRound4 a3=sRegRound3 a2=sRegRound2 a1=sRegRound1 a0=sRegRound0 b4=zero b3=zero b2=uno b1=zero b0=zero o=outRoundMin
+
+
+#53
+#NAME = MUX_ROUND_UGUALE_RMAX
+.subckt mux_2i_2b sel=outURoundRmax a1=outMuxFinale1 a0=outMuxFinale0 b1=outVRmaxURound1 b0=outVRmaxURound0 out1=outMuxVp1Vp2Par1 out0=outMuxVp1Vp2Par0
+
+
+#54
+#NAME= MUX_ROUND_MAGGIORE_00100
+.subckt mux_2i_2b sel=outRoundMin a1=zero a0=zero b1=outMuxVp1Vp2Par1 b0=outMuxVp1Vp2Par0 out1=outVRmaxDRound1 out0=outVRmaxDRound0
+
+#55
+#NAME = UGUAGLIANZA_MANCHE_UGUALE_00
+.subckt uguaglianza_2b a1=zero a0=zero b1=outMUXVM1 b0=outMUXVM0 o=outUguMancheZ
+
+#56
+#NAME = MUX_OUT_PARTITA
+.subckt mux_2i_2b sel=outUguMancheZ a1=outVRmaxDRound1 a0=outVRmaxDRound0 b1=zero b0=zero out1=p1 out0=p0
+
+
+
+
+
+
+
+
+
+.search and.blif
+.search demux2_2b.blif
+.search demux2_4b.blif  
+.search demux2_5b.blif
+.search demux4_5b.blif
+.search diverso.blif
+.search maggiore_1b.blif
+.search maggiore_5b.blif
+.search maggiore_uguale_5b.blif
+.search minore_5b.blif
+.search mux_2i_2b.blif
+.search mux_2i_4b.blif
+.search mux_2i_5b.blif
+.search mux_4i_2b.blif
+.search mux_4i_5b.blif
+.search mux_16i_2b.blif
+.search reg_1b.blif
+.search reg_2b.blif
+.search reg_5b.blif
+.search sommatore_1b.blif
+.search sommatore_5b.blif
+.search uguaglianza_1b.blif
+.search uguaglianza_2b.blif
+.search uguaglianza_4b.blif
+.search uguaglianza_5b.blif
+.search xor.blif
+
+
+.end
+

@@ -1,0 +1,21 @@
+.model maggiore_5b
+.inputs a4 a3 a2 a1 a0 b4 b3 b2 b1 b0
+.outputs o
+
+.subckt xor A=a4 B=b4 X=o4
+.subckt xor A=a3 B=b3 X=o3
+.subckt xor A=a2 B=b2 X=o2
+.subckt xor A=a1 B=b1 X=o1
+.subckt xor A=a0 B=b0 X=o0
+
+.names a4 a3 a2 a1 a0 o4 o3 o2 o1 o0 o
+1----1---- 1
+-1---01--- 1
+--1--001-- 1
+---1-0001- 1
+----100001 1
+
+.search xor.blif
+
+.end 
+

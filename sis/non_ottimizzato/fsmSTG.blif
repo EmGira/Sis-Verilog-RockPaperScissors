@@ -1,0 +1,27 @@
+.model fsmSTG
+.inputs partita1 partita0 inizio
+.outputs Oinizio
+.latch    [3] LatchOut_v3   1
+.start_kiss
+.i 3
+.o 1
+.p 6
+.s 2
+.r START
+--- START MANCHE 1
+000 MANCHE MANCHE 0
+--1 MANCHE MANCHE 1
+010 MANCHE START 0
+100 MANCHE START 0
+110 MANCHE START 0
+.end_kiss
+.latch_order LatchOut_v3
+.code START 1
+.code MANCHE 0
+.names partita1 partita0 inizio LatchOut_v3 [3]
+1-00 1
+-100 1
+.names inizio LatchOut_v3 Oinizio
+1- 1
+-1 1
+.end

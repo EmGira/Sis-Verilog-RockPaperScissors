@@ -1,0 +1,33 @@
+.model demux2_4b            #controlla inizia, entra e esce PRIMOSECONDO
+.inputs sel1 a3 a2 a1 a0 #sel = inizia, #ai = bit di primosecondo
+.outputs o3 o2 o1 o0 out3 out2 out1 out0 #out = bit di primo e secondo   
+
+#in caso inizia = 0
+.names sel1 a3 a2 a1 a0 o3
+01--- 1
+
+.names sel1 a3 a2 a1 a0 o2
+0-1-- 1
+
+.names sel1 a3 a2 a1 a0 o1
+0--1- 1
+
+.names sel1 a3 a2 a1 a0 o0
+0---1 1
+
+#in caso inizia = 1
+.names sel1 a3 a2 a1 a0 out3
+11--- 1
+
+.names sel1 a3 a2 a1 a0 out2
+1-1-- 1
+
+.names sel1 a3 a2 a1 a0 out1
+1--1- 1
+
+.names sel1 a3 a2 a1 a0 out0
+1---1 1
+
+.end 
+
+

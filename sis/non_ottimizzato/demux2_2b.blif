@@ -1,0 +1,17 @@
+.model demux2_2b                         
+.inputs sel a1 a0   
+.outputs o1 o0 out1 out0    
+
+.names sel a1 a0 o1
+01- 1
+
+.names sel a1 a0 o0
+0-1 1
+
+.names sel a1 a0 out1
+11- 1
+
+.names sel a1 a0 out0
+1-1 1
+
+.end

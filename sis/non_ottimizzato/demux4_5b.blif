@@ -1,0 +1,83 @@
+.model demux4_5b           #controlla inizia, entra e esce PRIMOSECONDO
+.inputs sel1 sel0 a4 a3 a2 a1 a0 #sel = inizia, #ai = bit di primosecondo
+.outputs x4 x3 x2 x1 x0 y4 y3 y2 y1 y0 z4 z3 z2 z1 z0 w4 w3 w2 w1 w0   #out = bit di primo e secondo
+
+#in caso inizia = 0     
+#caso 00
+.names sel1 sel0 a4 a3 a2 a1 a0 x4
+001---- 1
+
+.names sel1 sel0 a4 a3 a2 a1 a0 x3
+00-1--- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 x2
+00--1-- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 x1
+00---1- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 x0
+00----1 1
+
+#caso 01
+.names sel1 sel0 a4 a3 a2 a1 a0 y4
+011---- 1
+
+.names sel1 sel0 a4 a3 a2 a1 a0 y3
+01-1--- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 y2
+01--1-- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 y1
+01---1- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 y0
+01----1 1
+
+#caso 10
+.names sel1 sel0 a4 a3 a2 a1 a0 z4
+101---- 1
+
+.names sel1 sel0 a4 a3 a2 a1 a0 z3
+10-1--- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 z2
+10--1-- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 z1
+10---1- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 z0
+10----1 1
+
+#caso 11
+.names sel1 sel0 a4 a3 a2 a1 a0 w4
+111---- 1
+
+.names sel1 sel0 a4 a3 a2 a1 a0 w3
+11-1--- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 w2
+11--1-- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 w1
+11---1- 1
+
+
+.names sel1 sel0 a4 a3 a2 a1 a0 w0
+11----1 1
+
+.end 
+

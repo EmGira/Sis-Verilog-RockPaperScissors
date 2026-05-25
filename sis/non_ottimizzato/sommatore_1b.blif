@@ -1,0 +1,18 @@
+.model sommatore_1b
+.inputs A B cin
+.outputs sum cout  
+
+.names A B cin sum 
+001 1
+010 1
+100 1
+111 1
+
+.names A B cin cout
+011 1
+101 1
+110 1
+111 1
+
+.end
+

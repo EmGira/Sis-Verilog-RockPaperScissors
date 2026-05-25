@@ -1,0 +1,10 @@
+.model reg_5b
+.inputs i4 i3 i2 i1 i0
+.outputs o4 o3 o2 o1 o0
+.subckt reg_1b a=i4 o=o4
+.subckt reg_1b a=i3 o=o3
+.subckt reg_1b a=i2 o=o2
+.subckt reg_1b a=i1 o=o1
+.subckt reg_1b a=i0 o=o0
+.end
+.search reg_1b.blif

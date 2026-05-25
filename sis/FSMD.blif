@@ -1,0 +1,285 @@
+.model FSMD
+.inputs primo1 primo0 secondo1 secondo0 inizio
+.outputs manche1 manche0 partita1 partita0
+.latch    [3] LatchOut_v3   1
+.latch    outMuxRmax4 outRMAX4 re NIL 0
+.latch    outMuxRmax3 outRMAX3 re NIL 0
+.latch    outMuxRmax2 outRMAX2 re NIL 0
+.latch    outMuxRmax1 outRMAX1 re NIL 0
+.latch    outMuxRmax0 outRMAX0 re NIL 0
+.latch    sRegVPD4 outVittoriePD4 re NIL 0
+.latch    sRegVPD3 outVittoriePD3 re NIL 0
+.latch    sRegVPD2 outVittoriePD2 re NIL 0
+.latch    sRegVPD1 outVittoriePD1 re NIL 0
+.latch    sRegVPD0 outVittoriePD0 re NIL 0
+.latch    oSRegVPU4 outVittoriePU4 re NIL 0
+.latch    oSRegVPU3 outVittoriePU3 re NIL 0
+.latch    oSRegVPU2 outVittoriePU2 re NIL 0
+.latch    oSRegVPU1 outVittoriePU1 re NIL 0
+.latch    oSRegVPU0 outVittoriePU0 re NIL 0
+.latch    sRegRound4 outRegRound4 re NIL 0
+.latch    sRegRound3 outRegRound3 re NIL 0
+.latch    sRegRound2 outRegRound2 re NIL 0
+.latch    sRegRound1 outRegRound1 re NIL 0
+.latch    sRegRound0 outRegRound0 re NIL 0
+.latch    outMMemV1 outRegV1 re NIL 0
+.latch    outMMemV0 outRegV0 re NIL 0
+.latch    outMMemM1 outRegM1 re NIL 0
+.latch    outMMemM0 outRegM0 re NIL 0
+.names partita0 manche0 outMMemV1 outURoundRmax outMgVp1 [153] [571] partita1
+-1-10-1 1
+--110-1 1
+01---01 1
+0-1--01 1
+.names sRegVPD2 sRegVPD0 oSRegVPU2 oSRegVPU0 outURoundRmax outMgVp1 out [571] \
+[623] [624] [626] [631] partita0
+-----1-1-1-- 1
+----0-01-1-- 1
+00--1--11111 1
+-01-1--11111 1
+0--11--11111 1
+--111--11111 1
+.names inizio LatchOut_v3 outInizio
+1- 1
+-1 1
+.names primo1 primo0 secondo1 secondo0 [538] [643] manche1
+-1011- 1
+1-1-11 1
+0-1-10 1
+.names primo1 primo0 secondo1 secondo0 manche1 [538] manche0
+01-1-1 1
+-111-1 1
+1-10-1 1
+1--101 1
+.names partita1 partita0 [3]
+1- 1
+-1 1
+.names primo1 primo0 outInizio outRMAX4 outMuxRmax4
+--01 1
+111- 1
+.names primo1 primo0 outInizio outRMAX3 outMuxRmax3
+--01 1
+011- 1
+101- 1
+.names primo0 outInizio outRMAX2 outMuxRmax2
+01- 1
+-01 1
+.names secondo1 outInizio outRMAX1 outMuxRmax1
+11- 1
+-01 1
+.names secondo0 outInizio outRMAX0 outMuxRmax0
+11- 1
+-01 1
+.names manche1 manche0 outMMemV1
+10 1
+.names manche1 manche0 outMMemV0
+01 1
+.names primo1 secondo1 outMMemV1 outMMemV0 outMMemM1
+-11- 1
+1--1 1
+.names primo0 secondo0 outMMemV1 outMMemV0 outMMemM0
+-11- 1
+1--1 1
+.names outInizio outVittoriePD4 outVittoriePD3 sRegVPD3 [644] sRegVPD4
+-1-1- 1
+010-- 1
+-01-0 1
+.names outInizio outVittoriePD3 [644] sRegVPD3
+-00 1
+011 1
+.names [173] [661] sRegVPD2
+11 1
+00 1
+.names outVittoriePD1 outMMemV1 [653] [173]
+110 1
+.names outInizio outVittoriePD1 outMMemV1 [173] sRegVPD0 sRegVPD1
+01-0- 1
+--100 1
+.names outMMemV1 [653] sRegVPD0
+11 1
+00 1
+.names outInizio outVittoriePU4 outVittoriePU3 oSRegVPU3 [645] oSRegVPU4
+-1-1- 1
+010-- 1
+-01-0 1
+.names outInizio outVittoriePU3 [645] oSRegVPU3
+-00 1
+011 1
+.names [177] [662] oSRegVPU2
+11 1
+00 1
+.names outVittoriePU1 outMMemV0 [654] [177]
+110 1
+.names outInizio outVittoriePU1 outMMemV0 [177] oSRegVPU0 oSRegVPU1
+01-0- 1
+--100 1
+.names outMMemV0 [654] oSRegVPU0
+11 1
+00 1
+.names outInizio outRegRound4 outRegRound3 sRegRound3 [646] sRegRound4
+-1-1- 1
+010-- 1
+-01-0 1
+.names outInizio outRegRound3 [646] sRegRound3
+-00 1
+011 1
+.names [181] [663] sRegRound2
+11 1
+00 1
+.names outRegRound1 [624] [648] [181]
+110 1
+.names outInizio outRegRound1 [181] sRegRound0 [648] sRegRound1
+010-- 1
+--000 1
+.names [624] [648] sRegRound0
+11 1
+00 1
+.names outRMAX1 outRMAX0 sRegRound1 sRegRound0 [677] outURoundRmax
+11111 1
+01011 1
+10101 1
+00001 1
+.names sRegVPD4 [655] [156]
+11 1
+00 1
+.names sRegVPD2 sRegVPD1 sRegVPD0 oSRegVPU3 oSRegVPU2 oSRegVPU0 outURoundRmax \
+[156] [626] [631] [639] [655] [656] outMgVp1
+-------1---0- 1
+---1--100---- 1
+-0-----01---0 1
+0---1-101---- 1
+00----101-1-- 1
+0-0--11011--- 1
+--0-111011--- 1
+.names sRegVPD4 [664] outSVpDD4
+11 1
+00 1
+.names sRegVPD3 [640] outSVpDD3
+11 1
+00 1
+.names oSRegVPU3 [656] outSVpUD3
+11 1
+00 1
+.names sRegVPD2 sRegVPD1 sRegVPD0 oSRegVPU4 oSRegVPU3 oSRegVPU2 oSRegVPU1 \
+oSRegVPU0 outSVpDD4 outSVpDD3 outSVpUD3 [636] [642] [657] [681] out
+---0----1------ 1
+---0--------0-- 1
+--------1---0-- 1
+----------01-0- 1
+---------1---01 1
+-----0--1-0---1 1
+10-00-----0---- 1
+--1---00--0--0- 1
+--1----0--0--00 1
+-110--00--01--- 1
+.names sRegVPD2 sRegVPD0 oSRegVPU4 oSRegVPU0 outSVpDD4 outSVpDD3 [631] [635] \
+[636] [639] [640] [642] [656] [657] [153]
+-------1--0--- 1
+--1--0----0--- 1
+--1-------0-0- 1
+----00-------1 1
+0-1--01------- 1
+0---0-1----1-- 1
+00-1---10----- 1
+-0-100---1---- 1
+.names primo1 primo0 secondo1 secondo0 outInizio outRegRound4 outRegRound3 \
+outRegRound2 outRegRound1 outRegRound0 outRegV1 outRegV0 outRegM1 outRegM0 \
+[538]
+----0-----11-- 1
+----0-----00-- 1
+--0-0-----1-1- 1
+0---0-----0-1- 1
+1---0------10- 1
+--1-0------00- 1
+---00-----1--1 1
+-0--0-----0--1 1
+-1--0------1-0 1
+---10------0-0 1
+----000000---- 1
+.names sRegRound4 sRegRound3 sRegRound2 [571]
+1-- 1
+-1- 1
+--1 1
+.names sRegVPD4 oSRegVPU4 [623]
+11 1
+00 1
+.names manche1 manche0 [624]
+1- 1
+-1 1
+.names sRegVPD3 oSRegVPU3 [626]
+11 1
+00 1
+.names sRegVPD1 oSRegVPU1 [631]
+0- 1
+-1 1
+.names oSRegVPU3 outSVpDD4 outSVpDD3 outSVpUD3 [635]
+-0-1 1
+1-00 1
+.names sRegVPD2 sRegVPD1 [639] [636]
+--0 1
+01- 1
+.names sRegVPD1 oSRegVPU1 [639]
+1- 1
+-1 1
+.names sRegVPD2 sRegVPD1 [640]
+0- 1
+-0 1
+.names oSRegVPU3 outSVpDD3 [642]
+1- 1
+-0 1
+.names primo0 secondo0 [643]
+0- 1
+-1 1
+.names sRegVPD2 [173] [644]
+1- 1
+-0 1
+.names oSRegVPU2 [177] [645]
+1- 1
+-0 1
+.names sRegRound2 [181] [646]
+1- 1
+-0 1
+.names outInizio outRegRound0 [648]
+1- 1
+-0 1
+.names outInizio outVittoriePD0 [653]
+1- 1
+-0 1
+.names outInizio outVittoriePU0 [654]
+1- 1
+-0 1
+.names oSRegVPU4 outURoundRmax [655]
+0- 1
+-0 1
+.names oSRegVPU2 oSRegVPU1 [656]
+0- 1
+-0 1
+.names oSRegVPU4 oSRegVPU2 [657]
+1- 1
+-1 1
+.names outInizio outVittoriePD2 [661]
+1- 1
+-0 1
+.names outInizio outVittoriePU2 [662]
+1- 1
+-0 1
+.names outInizio outRegRound2 [663]
+1- 1
+-0 1
+.names sRegVPD3 outSVpDD3 [664]
+0- 1
+-1 1
+.names outRMAX4 outRMAX3 outRMAX2 sRegRound4 sRegRound3 sRegRound2 [571] [677]
+000---0 1
+111111- 1
+011011- 1
+101101- 1
+001001- 1
+110110- 1
+010010- 1
+100100- 1
+.names sRegVPD0 oSRegVPU1 oSRegVPU0 [153] [636] [681]
+---0- 1
+----1 1
+100-- 1
+.end

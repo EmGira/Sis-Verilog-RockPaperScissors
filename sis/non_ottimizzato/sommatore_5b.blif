@@ -1,0 +1,16 @@
+.model sommatore_5b
+.inputs a4 a3 a2 a1 a0 b4 b3 b2 b1 b0 cin
+.outputs s4 s3 s2 s1 s0 cout
+
+.subckt sommatore_1b A=a0 B=b0 cin=cin sum=s0 cout=Co0
+.subckt sommatore_1b A=a1 B=b1 cin=Co0 sum=s1 cout=Co1
+.subckt sommatore_1b A=a2 B=b2 cin=Co1 sum=s2 cout=Co2
+.subckt sommatore_1b A=a3 B=b3 cin=Co2 sum=s3 cout=Co3
+.subckt sommatore_1b A=a4 B=b4 cin=Co3 sum=s4 cout=cout
+
+.search sommatore_1b.blif
+.end
+
+
+
+
